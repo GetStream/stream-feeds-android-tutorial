@@ -16,6 +16,9 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        maven("https://stream-io-repo.com") {
+            content { includeGroup("io.getstream") }
+        }
     }
 }
 

@@ -21,12 +21,10 @@ object ClientProvider {
 
             val feedsClient = createClient(context)
 
-            feedsClient.connect().fold(
-                onSuccess = { /* Connected successfully */ },
-                onFailure = { /* We're skipping error handling for tutorial purposes */ }
-            )
-
-            instance = feedsClient
+            // Cache the client only once connect() succeeds. A client whose first connect()
+            // failed (no network, wrong credentials) doesn't retry on its own, so the next
+            // get() builds a fresh one. Error handling is skipped for tutorial purposes.
+            feedsClient.connect().onSuccess { instance = feedsClient }
             return feedsClient
         }
     }
